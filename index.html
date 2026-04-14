@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SiriYaar - 100% Dynamic Collection</title>
+    <style>
+        :root {
+            --bg: #08080a;
+            --romantic: #ff4757;
+            --soulful: #70a1ff;
+            --quirky: #eccc68;
+            --text: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: radial-gradient(circle, #1e1e26 0%, #08080a 100%);
+            border-bottom: 1px solid #222;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            background: linear-gradient(45deg, var(--romantic), var(--soulful));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            animation: bounce 2s infinite;
+            color: #555;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+        }
+
+        /* Main List */
+        .shayari-list {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        /* ONE BY ONE EFFECT */
+        .card-container {
+            margin-bottom: 120px; /* Space for one-by-one feel */
+            opacity: 0;
+            transform: translateY(80px) scale(0.9);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-container.appear {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .card {
+            background: #151518;
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid #25252b;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .category-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .romantic-tag { color: var(--romantic); }
+        .soulful-tag { color: var(--soulful); }
+        .quirky-tag { color: var(--quirky); }
+
+        .shayari-content {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 25px;
+            color: #e0e0e0;
+        }
+
+        .shayari-title {
+            font-weight: 600;
+            color: #888;
+            font-size: 1rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-10px);}
+            60% {transform: translateY(-5px);}
+        }
+
+        footer { text-align: center; padding: 100px 20px; color: #333; }
+
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>SiriYaar Mehfil ❤️</h1>
+        <p>Ek-ek alfaaz, aapke dil ke liye...</p>
+        <div class="scroll-indicator">SCROLL KAREIN ▼</div>
+    </section>
+
+    <div class="shayari-list" id="main-container">
+        </div>
+
+    <footer>
+        © 2026 SiriYaar | Made for Ronak
+    </footer>
+
+    <script>
+        const allShayaris = [
+            // 1. ROMANTIC (7 items)
+            { cat: 'romantic', title: 'Isharon ki Baat', text: 'Isharon ko samjh lo tum, mujhe batana nahi aata, Ishq bahot hai tumse, lekin jatana nahi aata.' },
+            { cat: 'romantic', title: 'Radha-Krishn Jaisa Ishq', text: 'Woh chand bhi tumhare samne sada lage, hoor feeki tumhara noor zyada lage. Aur mat pucha karo kaise lagte ho tum mujhe, tum mujhe aise lagte ho jaise Krishn ko Radha lage.' },
+            { cat: 'romantic', title: 'Saadgi Par Mar Mitna', text: 'Tumhein kya zarurat hai sajne sanwarne ki, hum toh teri saadgi par marte hain. Aur yakeen na aaye humari baat par, toh kabhi meri nazar se khud ko dekhna, munh se "Radha" na nikle toh kehna.' },
+            { cat: 'romantic', title: 'Aaina aur Tasveer', text: 'Hath se hath milakar lakeer dekhta hoon, tere aage toh main khud ko fakeer dekhta hoon. Rab jaisi mohabbat tujhse ho gayi hai, main aaina dekhne se pehle teri tasveer dekhta hoon.' },
+            { cat: 'romantic', title: 'Puchne ka Andaaz', text: 'Jaante hue bhi anjaan bante ho, is tarah mujhe pareshan karte ho. Puchhte ho mujhse kya pasand hai, jawab khud ho, phir bhi sawal karte ho.' },
+            { cat: 'romantic', title: 'Khuda ki Karigari', text: 'Aankhon se sawal puchna kisne sikhaya aapko? Muskura kar maar dena kisne sikhaya aapko? Jee karta hai aapko baith takta rahoon, khuda ne itna khubsurat banaya hai aapko.' },
+            { cat: 'romantic', title: 'Saans Ban Jao', text: 'Mohabbat ka dharam rakh lo, wafa ki shaan ban jao. Meri jaan lo toh tum, ya meri jaan ban jao.' },
+
+            // 2. SOULFUL (5 items)
+            { cat: 'soulful', title: 'Tumhe Kya Likhun?', text: 'Kya likhun tumhe jisse tum sirf meri raho? Sukun likhunga toh mukar jaogi, mausam likhunga toh badal jaogi... Toh maine socha ki tumhe "Saans" likhta hoon, jab tak rahunga saath mein, jis din chali jaogi, main bhi tumhare saath chala jaunga.' },
+            { cat: 'soulful', title: 'Ghar Basane ki Dua', text: 'Mere ghar mein savera ho jayega, jab tera ghar mera ho jayega. Kitna khushnaseeb hoga woh pal, jis din tera aur mera saath ek ho jayega.' },
+            { cat: 'soulful', title: 'Phere ka Waada', text: 'Faasle chahe tu jitne le le, dil ko bhi tu mere le le. Agar mujh ko dena hai kuch toh, saath mere tu phere le le.' },
+            { cat: 'soulful', title: 'Kami Ka Ehsas', text: 'Chehre pe muskurahat, aankhon mein nami hai, aur waise toh sab kuch hai mere paas, bas aapki kami hai.' },
+            { cat: 'soulful', title: 'Jaun Elia ka Sher', text: 'Har baar kaha dil se, chal bhool ja usko. Har baar kaha dil se, chal bhool ja usko. Har baar dil ne kaha, tum dil se nahi kehte.' },
+
+            // 3. QUIRKY (7 items)
+            { cat: 'quirky', title: 'Pyaari Jalan', text: 'Chaand ko chor dekhta hai, suraj mor dekhta hai. Humein bohot bura lagta hai, jab aapko koi aur dekhta hai.' },
+            { cat: 'quirky', title: 'Bhulakkad Aashiq', text: 'Teri aankhein dekh main baatein bhool gaya, rakha jo phool tha laana bhool gaya. Tum itni khoobsurat ho main kaise bayaan karoon, chhodo yaar main aage ki line bhool gaya.' },
+            { cat: 'quirky', title: 'I Love You ki Farmaish', text: 'Ye aankhein tarasti hain tumko dekhne ko, tum apne dil ka darwaza khol do. Aur mere kaan kuch sun-na chahte hain, aap jaldi se "I love you" bol do.' },
+            { cat: 'quirky', title: 'Sharab aur Gulab', text: 'Main tod leta agar tu gulab hoti, main jawab banta agar tu sawal hoti. Sab jaante hain main nasha nahi karta, main bhi pee leta agar tu sharab hoti.' },
+            { cat: 'quirky', title: 'Duniya ka Dastoor', text: 'Main uska babu tha, woh meri sona, woh meri mohabbat thi aur main uska khilona.' },
+            { cat: 'quirky', title: 'Baap ka Sapna', text: 'Ek ladki ke baap ko 25 saal ke ladke mein woh sab chahiye, jise haasil karne mein unhe khud 50 saal lag gaye.' },
+            { cat: 'quirky', title: 'Khamoshi ka Sach', text: 'Shuruwat mein khamoshi ko samajhne wale, ant mein cheekhein bhi ansuni kar dete hain.' }
+        ];
+
+        const container = document.getElementById('main-container');
+
+        // Create cards
+        allShayaris.forEach(item => {
+            const wrap = document.createElement('div');
+            wrap.className = 'card-container';
+            wrap.innerHTML = `
+                <div class="card">
+                    <span class="category-tag ${item.cat}-tag">${item.cat === 'romantic' ? 'Ishq & Tareef' : item.cat === 'soulful' ? 'Waade & Gehrai' : 'Masti & Sach'}</span>
+                    <div class="shayari-content">"${item.text}"</div>
+                    <div class="shayari-title">— ${item.title}</div>
+                </div>
+            `;
+            container.appendChild(wrap);
+        });
+
+        // Intersection Observer for One-by-One Appear
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('appear');
+                }
+            });
+        }, { threshold: 0.25 });
+
+        document.querySelectorAll('.card-container').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
